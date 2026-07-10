@@ -1,0 +1,5 @@
+{
+  "_fixture_note": "sanitized ambiguous concept.lookup (order-preservation test)",
+  "query": "x", "normalized_query": "x", "match_status": "ambiguous",
+  "matches": [{"concept_id": "c#1", "canonical_name": "First", "short_definition": "d1"}, {"concept_id": "c#2", "canonical_name": "Second", "short_definition": "d2"}]
+}

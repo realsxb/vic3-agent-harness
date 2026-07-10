@@ -1,0 +1,13 @@
+{
+  "decompose": [
+    {"subtask_id": 1, "title": "analyze deficit", "type": "analysis", "description": "budget", "required_context": ["game_state"], "allowed_tools": [], "expected_output": "short", "depends_on": [], "tool_calls": []},
+    {"subtask_id": 2, "title": "recall tools", "type": "retrieval", "description": "tools shortage", "required_context": ["game_state"], "allowed_tools": [], "expected_output": "short", "depends_on": [], "tool_calls": []},
+    {"subtask_id": 3, "title": "propose actions", "type": "action", "description": "decide", "required_context": [], "allowed_tools": [], "expected_output": "plan", "depends_on": [1, 2], "tool_calls": []}
+  ],
+  "dependency": "subtask 1 -> subtask 3\nsubtask 2 -> subtask 3",
+  "solve:1": "deficit high",
+  "solve:2": "tools are short",
+  "solve:3": "reduce construction and build a tools workshop",
+  "synthesize": {"actions": [{"action_id": "reduce_construction", "args": {"amount": 2}, "priority": 1, "reason": "deficit", "expected_effects": ["weekly_balance_up"], "risk": ""}, {"action_id": "build_tools_workshop", "args": {}, "priority": 2, "reason": "tools shortage", "expected_effects": ["tools_shortage_down"], "risk": ""}], "rationale": "fired deficit + tools rules", "risk_assessment": "ok"},
+  "tool_results": {}
+}

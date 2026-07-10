@@ -1,0 +1,1155 @@
+{
+  "concept.lookup": {
+    "description": "Look up a term/slang -> concept",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "term": {
+          "title": "Term",
+          "type": "string"
+        }
+      },
+      "required": [
+        "term"
+      ],
+      "title": "LookupIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": true,
+      "properties": {
+        "normalized_concepts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Normalized Concepts",
+          "type": "array"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "title": "ConceptResult",
+      "type": "object"
+    }
+  },
+  "dot.plan_and_execute": {
+    "description": "Decompose + plan (StubPlanner in SP1)",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "available_tools": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Available Tools",
+          "type": "array"
+        },
+        "current_context": {
+          "additionalProperties": true,
+          "title": "Current Context",
+          "type": "object"
+        },
+        "optional_constraints": {
+          "additionalProperties": true,
+          "title": "Optional Constraints",
+          "type": "object"
+        },
+        "user_goal": {
+          "title": "User Goal",
+          "type": "string"
+        }
+      },
+      "required": [
+        "user_goal",
+        "current_context"
+      ],
+      "title": "PlanRequest",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "ActionItem": {
+          "additionalProperties": false,
+          "properties": {
+            "action_id": {
+              "title": "Action Id",
+              "type": "string"
+            },
+            "args": {
+              "additionalProperties": true,
+              "title": "Args",
+              "type": "object"
+            },
+            "expected_effects": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Expected Effects",
+              "type": "array"
+            },
+            "priority": {
+              "minimum": 1,
+              "title": "Priority",
+              "type": "integer"
+            },
+            "reason": {
+              "title": "Reason",
+              "type": "string"
+            },
+            "risk": {
+              "default": "",
+              "title": "Risk",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action_id",
+            "priority",
+            "reason"
+          ],
+          "title": "ActionItem",
+          "type": "object"
+        },
+        "ActionPlan": {
+          "additionalProperties": false,
+          "properties": {
+            "actions": {
+              "items": {
+                "$ref": "#/$defs/ActionItem"
+              },
+              "title": "Actions",
+              "type": "array"
+            },
+            "rationale": {
+              "title": "Rationale",
+              "type": "string"
+            },
+            "risk_assessment": {
+              "title": "Risk Assessment",
+              "type": "string"
+            }
+          },
+          "required": [
+            "actions",
+            "rationale",
+            "risk_assessment"
+          ],
+          "title": "ActionPlan",
+          "type": "object"
+        },
+        "RoutingStats": {
+          "additionalProperties": false,
+          "properties": {
+            "cloud_tokens": {
+              "default": 0,
+              "title": "Cloud Tokens",
+              "type": "integer"
+            },
+            "llm_count": {
+              "default": 0,
+              "title": "Llm Count",
+              "type": "integer"
+            },
+            "local_tokens": {
+              "default": 0,
+              "title": "Local Tokens",
+              "type": "integer"
+            },
+            "slm_count": {
+              "default": 0,
+              "title": "Slm Count",
+              "type": "integer"
+            },
+            "slm_route_ratio": {
+              "default": 0.0,
+              "title": "Slm Route Ratio",
+              "type": "number"
+            }
+          },
+          "title": "RoutingStats",
+          "type": "object"
+        },
+        "SubtaskTrace": {
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "title": "Answer",
+              "type": "string"
+            },
+            "model_route": {
+              "title": "Model Route",
+              "type": "string"
+            },
+            "status": {
+              "title": "Status",
+              "type": "string"
+            },
+            "subtask_id": {
+              "title": "Subtask Id",
+              "type": "integer"
+            },
+            "title": {
+              "title": "Title",
+              "type": "string"
+            },
+            "type": {
+              "title": "Type",
+              "type": "string"
+            }
+          },
+          "required": [
+            "subtask_id",
+            "title",
+            "type",
+            "model_route",
+            "status",
+            "answer"
+          ],
+          "title": "SubtaskTrace",
+          "type": "object"
+        },
+        "Validation": {
+          "additionalProperties": false,
+          "properties": {
+            "action_schema_valid": {
+              "title": "Action Schema Valid",
+              "type": "boolean"
+            },
+            "dag_is_valid": {
+              "title": "Dag Is Valid",
+              "type": "boolean"
+            },
+            "used_forbidden_action": {
+              "title": "Used Forbidden Action",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "dag_is_valid",
+            "action_schema_valid",
+            "used_forbidden_action"
+          ],
+          "title": "Validation",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "action_plan": {
+          "$ref": "#/$defs/ActionPlan"
+        },
+        "dag_edges": {
+          "items": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "title": "Dag Edges",
+          "type": "array"
+        },
+        "final_answer": {
+          "title": "Final Answer",
+          "type": "string"
+        },
+        "routing_stats": {
+          "$ref": "#/$defs/RoutingStats"
+        },
+        "subtask_trace": {
+          "items": {
+            "$ref": "#/$defs/SubtaskTrace"
+          },
+          "title": "Subtask Trace",
+          "type": "array"
+        },
+        "tool_calls": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Tool Calls",
+          "type": "array"
+        },
+        "validation": {
+          "$ref": "#/$defs/Validation"
+        }
+      },
+      "required": [
+        "final_answer",
+        "action_plan",
+        "routing_stats",
+        "validation"
+      ],
+      "title": "PlanResult",
+      "type": "object"
+    }
+  },
+  "game.apply_action": {
+    "description": "Predict an action's effect (no real mutation)",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action_id": {
+          "title": "Action Id",
+          "type": "string"
+        },
+        "args": {
+          "additionalProperties": true,
+          "title": "Args",
+          "type": "object"
+        }
+      },
+      "required": [
+        "action_id"
+      ],
+      "title": "ApplyActionIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "legal": {
+          "title": "Legal",
+          "type": "boolean"
+        },
+        "predicted_state_diff": {
+          "additionalProperties": true,
+          "title": "Predicted State Diff",
+          "type": "object"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "legal"
+      ],
+      "title": "ActionEffect",
+      "type": "object"
+    }
+  },
+  "game.list_actions": {
+    "description": "List available actions",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "ListActionsIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "ActionSpec": {
+          "additionalProperties": false,
+          "properties": {
+            "action_id": {
+              "title": "Action Id",
+              "type": "string"
+            },
+            "args_schema": {
+              "additionalProperties": true,
+              "title": "Args Schema",
+              "type": "object"
+            },
+            "preconditions": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Preconditions",
+              "type": "array"
+            },
+            "predicted_effects": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Predicted Effects",
+              "type": "array"
+            },
+            "risk_tags": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Risk Tags",
+              "type": "array"
+            }
+          },
+          "required": [
+            "action_id"
+          ],
+          "title": "ActionSpec",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ActionSpec"
+          },
+          "title": "Actions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "actions"
+      ],
+      "title": "ListActionsOut",
+      "type": "object"
+    }
+  },
+  "game.read_state": {
+    "description": "Load a game state snapshot",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "state_file": {
+          "title": "State File",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state_file"
+      ],
+      "title": "ReadStateIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "ActionSpec": {
+          "additionalProperties": false,
+          "properties": {
+            "action_id": {
+              "title": "Action Id",
+              "type": "string"
+            },
+            "args_schema": {
+              "additionalProperties": true,
+              "title": "Args Schema",
+              "type": "object"
+            },
+            "preconditions": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Preconditions",
+              "type": "array"
+            },
+            "predicted_effects": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Predicted Effects",
+              "type": "array"
+            },
+            "risk_tags": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Risk Tags",
+              "type": "array"
+            }
+          },
+          "required": [
+            "action_id"
+          ],
+          "title": "ActionSpec",
+          "type": "object"
+        },
+        "Budget": {
+          "additionalProperties": true,
+          "properties": {
+            "credit_limit": {
+              "default": 0,
+              "title": "Credit Limit",
+              "type": "integer"
+            },
+            "gold_reserves": {
+              "default": 0,
+              "title": "Gold Reserves",
+              "type": "integer"
+            },
+            "tax_level": {
+              "default": "",
+              "title": "Tax Level",
+              "type": "string"
+            },
+            "weekly_balance": {
+              "default": 0,
+              "title": "Weekly Balance",
+              "type": "integer"
+            }
+          },
+          "title": "Budget",
+          "type": "object"
+        },
+        "Construction": {
+          "additionalProperties": true,
+          "properties": {
+            "sectors": {
+              "default": 0,
+              "title": "Sectors",
+              "type": "integer"
+            },
+            "weekly_cost": {
+              "default": 0,
+              "title": "Weekly Cost",
+              "type": "integer"
+            }
+          },
+          "title": "Construction",
+          "type": "object"
+        },
+        "Laws": {
+          "additionalProperties": true,
+          "properties": {
+            "economy": {
+              "default": "",
+              "title": "Economy",
+              "type": "string"
+            },
+            "taxation": {
+              "default": "",
+              "title": "Taxation",
+              "type": "string"
+            }
+          },
+          "title": "Laws",
+          "type": "object"
+        },
+        "Market": {
+          "additionalProperties": true,
+          "properties": {
+            "mapi": {
+              "default": 0.0,
+              "title": "Mapi",
+              "type": "number"
+            },
+            "shortages": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Shortages",
+              "type": "array"
+            }
+          },
+          "title": "Market",
+          "type": "object"
+        },
+        "Politics": {
+          "additionalProperties": true,
+          "properties": {
+            "loyalists": {
+              "default": 0,
+              "title": "Loyalists",
+              "type": "integer"
+            },
+            "radicals": {
+              "default": 0,
+              "title": "Radicals",
+              "type": "integer"
+            }
+          },
+          "title": "Politics",
+          "type": "object"
+        }
+      },
+      "additionalProperties": true,
+      "properties": {
+        "available_actions": {
+          "items": {
+            "$ref": "#/$defs/ActionSpec"
+          },
+          "title": "Available Actions",
+          "type": "array"
+        },
+        "budget": {
+          "$ref": "#/$defs/Budget"
+        },
+        "construction": {
+          "$ref": "#/$defs/Construction"
+        },
+        "country": {
+          "default": "",
+          "title": "Country",
+          "type": "string"
+        },
+        "date": {
+          "default": "",
+          "title": "Date",
+          "type": "string"
+        },
+        "laws": {
+          "$ref": "#/$defs/Laws"
+        },
+        "market": {
+          "$ref": "#/$defs/Market"
+        },
+        "politics": {
+          "$ref": "#/$defs/Politics"
+        }
+      },
+      "title": "StateSnapshot",
+      "type": "object"
+    }
+  },
+  "game.verify_plan": {
+    "description": "Verify a plan (benchmark oracle optional)",
+    "input_schema": {
+      "$defs": {
+        "ActionItem": {
+          "additionalProperties": false,
+          "properties": {
+            "action_id": {
+              "title": "Action Id",
+              "type": "string"
+            },
+            "args": {
+              "additionalProperties": true,
+              "title": "Args",
+              "type": "object"
+            },
+            "expected_effects": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Expected Effects",
+              "type": "array"
+            },
+            "priority": {
+              "minimum": 1,
+              "title": "Priority",
+              "type": "integer"
+            },
+            "reason": {
+              "title": "Reason",
+              "type": "string"
+            },
+            "risk": {
+              "default": "",
+              "title": "Risk",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action_id",
+            "priority",
+            "reason"
+          ],
+          "title": "ActionItem",
+          "type": "object"
+        },
+        "ActionPlan": {
+          "additionalProperties": false,
+          "properties": {
+            "actions": {
+              "items": {
+                "$ref": "#/$defs/ActionItem"
+              },
+              "title": "Actions",
+              "type": "array"
+            },
+            "rationale": {
+              "title": "Rationale",
+              "type": "string"
+            },
+            "risk_assessment": {
+              "title": "Risk Assessment",
+              "type": "string"
+            }
+          },
+          "required": [
+            "actions",
+            "rationale",
+            "risk_assessment"
+          ],
+          "title": "ActionPlan",
+          "type": "object"
+        },
+        "PlanOracle": {
+          "additionalProperties": false,
+          "properties": {
+            "expected_actions": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Expected Actions",
+              "type": "array"
+            },
+            "expected_reasons": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Expected Reasons",
+              "type": "array"
+            }
+          },
+          "title": "PlanOracle",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "action_plan": {
+          "$ref": "#/$defs/ActionPlan"
+        },
+        "forbidden_actions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Forbidden Actions",
+          "type": "array"
+        },
+        "goal": {
+          "title": "Goal",
+          "type": "string"
+        },
+        "oracle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlanOracle"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "goal",
+        "action_plan"
+      ],
+      "title": "VerifyPlanIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "action_legality_rate": {
+          "title": "Action Legality Rate",
+          "type": "number"
+        },
+        "forbidden_action_violation": {
+          "title": "Forbidden Action Violation",
+          "type": "boolean"
+        },
+        "matched_expected_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Matched Expected Reasons",
+          "type": "array"
+        },
+        "missing_expected_actions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Expected Actions",
+          "type": "array"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action_legality_rate",
+        "forbidden_action_violation",
+        "passed"
+      ],
+      "title": "VerifyResult",
+      "type": "object"
+    }
+  },
+  "memory.search": {
+    "description": "Search temporal memory facts",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "group_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Group Ids",
+          "type": "array"
+        },
+        "include_nodes": {
+          "default": true,
+          "title": "Include Nodes",
+          "type": "boolean"
+        },
+        "max_facts": {
+          "default": 10,
+          "title": "Max Facts",
+          "type": "integer"
+        },
+        "query": {
+          "title": "Query",
+          "type": "string"
+        },
+        "valid_at_after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid At After"
+        },
+        "valid_at_before": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid At Before"
+        }
+      },
+      "required": [
+        "query",
+        "group_ids"
+      ],
+      "title": "SearchIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "$defs": {
+        "MemoryFact": {
+          "additionalProperties": true,
+          "properties": {
+            "fact": {
+              "default": "",
+              "title": "Fact",
+              "type": "string"
+            },
+            "group_id": {
+              "default": "",
+              "title": "Group Id",
+              "type": "string"
+            },
+            "uuid": {
+              "default": "",
+              "title": "Uuid",
+              "type": "string"
+            }
+          },
+          "title": "MemoryFact",
+          "type": "object"
+        }
+      },
+      "additionalProperties": true,
+      "properties": {
+        "causal_chain_summary": {
+          "default": "",
+          "title": "Causal Chain Summary",
+          "type": "string"
+        },
+        "facts": {
+          "items": {
+            "$ref": "#/$defs/MemoryFact"
+          },
+          "title": "Facts",
+          "type": "array"
+        },
+        "nodes": {
+          "items": {},
+          "title": "Nodes",
+          "type": "array"
+        }
+      },
+      "title": "MemoryResult",
+      "type": "object"
+    }
+  },
+  "memory.write_episode": {
+    "description": "Write an episode to temporal memory",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "episode_body": {
+          "title": "Episode Body",
+          "type": "string"
+        },
+        "group_id": {
+          "title": "Group Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "previous_episode_uuids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Previous Episode Uuids",
+          "type": "array"
+        },
+        "reference_time": {
+          "title": "Reference Time",
+          "type": "string"
+        },
+        "saga": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Saga"
+        },
+        "saga_previous_episode_uuid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Saga Previous Episode Uuid"
+        },
+        "source": {
+          "default": "text",
+          "title": "Source",
+          "type": "string"
+        },
+        "source_description": {
+          "default": "vic3-agent turn summary",
+          "title": "Source Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "episode_body",
+        "group_id",
+        "reference_time"
+      ],
+      "title": "EpisodeWrite",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "group_id": {
+          "title": "Group Id",
+          "type": "string"
+        },
+        "message": {
+          "default": "",
+          "title": "Message",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "group_id"
+      ],
+      "title": "EpisodeAck",
+      "type": "object"
+    }
+  },
+  "rag.explain": {
+    "description": "Explain a query via GraphRAG",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_top_k": {
+          "default": 5,
+          "title": "Evidence Top K",
+          "type": "integer"
+        },
+        "player_corpus_variant": {
+          "default": "current",
+          "title": "Player Corpus Variant",
+          "type": "string"
+        },
+        "query": {
+          "title": "Query",
+          "type": "string"
+        },
+        "top_k": {
+          "default": 8,
+          "title": "Top K",
+          "type": "integer"
+        },
+        "wiki_top_k": {
+          "default": 5,
+          "title": "Wiki Top K",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "ExplainIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": true,
+      "properties": {
+        "evidence_quotes": {
+          "items": {},
+          "title": "Evidence Quotes",
+          "type": "array"
+        },
+        "normalized_concepts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Normalized Concepts",
+          "type": "array"
+        },
+        "official_context": {
+          "items": {},
+          "title": "Official Context",
+          "type": "array"
+        },
+        "player_context": {
+          "items": {},
+          "title": "Player Context",
+          "type": "array"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "summary_terms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Summary Terms",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "wiki_block_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Wiki Block Ids",
+          "type": "array"
+        }
+      },
+      "title": "RagResult",
+      "type": "object"
+    }
+  },
+  "rag.retrieve": {
+    "description": "Retrieve evidence cards (registered; unexercised in SP1)",
+    "input_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "title": "Query",
+          "type": "string"
+        },
+        "top_k": {
+          "default": 8,
+          "title": "Top K",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "RetrieveIn",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": true,
+      "properties": {
+        "evidence_quotes": {
+          "items": {},
+          "title": "Evidence Quotes",
+          "type": "array"
+        },
+        "normalized_concepts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Normalized Concepts",
+          "type": "array"
+        },
+        "official_context": {
+          "items": {},
+          "title": "Official Context",
+          "type": "array"
+        },
+        "player_context": {
+          "items": {},
+          "title": "Player Context",
+          "type": "array"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "summary_terms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Summary Terms",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "wiki_block_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Wiki Block Ids",
+          "type": "array"
+        }
+      },
+      "title": "RagResult",
+      "type": "object"
+    }
+  }
+}

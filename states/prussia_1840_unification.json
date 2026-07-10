@@ -1,0 +1,13 @@
+{
+  "country": "Prussia",
+  "date": "1840-01-01",
+  "budget": {"weekly_balance": -5000, "gold_reserves": 500000, "credit_limit": 2000000, "tax_level": "medium"},
+  "politics": {"radicals": 200000, "loyalists": 400000},
+  "construction": {"sectors": 15, "weekly_cost": 18000},
+  "market": {"shortages": ["tools"], "mapi": 0.9},
+  "laws": {"taxation": "Proportional Taxation", "economy": "Interventionism"},
+  "available_actions": [
+    {"action_id": "reduce_construction", "args_schema": {"amount": {"type": "integer", "minimum": 1}}, "predicted_effects": ["weekly_balance_up"], "risk_tags": ["growth_slowdown"]},
+    {"action_id": "build_tools_workshop", "args_schema": {}, "predicted_effects": ["tools_shortage_down"], "risk_tags": []}
+  ]
+}

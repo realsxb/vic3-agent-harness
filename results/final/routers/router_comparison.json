@@ -1,0 +1,58 @@
+[
+  {
+    "cloud_tokens": null,
+    "error": null,
+    "fail": null,
+    "latency_ms_mean": null,
+    "latency_ms_total": null,
+    "llm_route_ratio": null,
+    "local_tokens": null,
+    "pass": null,
+    "reason": "torch_unavailable",
+    "router": "adapter",
+    "skip": true,
+    "slm_route_ratio": null
+  },
+  {
+    "cloud_tokens": 0,
+    "error": 0,
+    "fail": 0,
+    "latency_ms_mean": 1.0,
+    "latency_ms_total": 3.0,
+    "llm_route_ratio": 1.0,
+    "local_tokens": 0,
+    "pass": 3,
+    "reason": null,
+    "router": "always_llm",
+    "skip": null,
+    "slm_route_ratio": 0.0
+  },
+  {
+    "cloud_tokens": 0,
+    "error": 0,
+    "fail": 0,
+    "latency_ms_mean": 1.0,
+    "latency_ms_total": 3.0,
+    "llm_route_ratio": 0.0,
+    "local_tokens": 0,
+    "pass": 3,
+    "reason": null,
+    "router": "always_slm",
+    "skip": null,
+    "slm_route_ratio": 1.0
+  },
+  {
+    "cloud_tokens": 0,
+    "error": 0,
+    "fail": 0,
+    "latency_ms_mean": 1.0,
+    "latency_ms_total": 3.0,
+    "llm_route_ratio": 0.25,
+    "local_tokens": 0,
+    "pass": 3,
+    "reason": null,
+    "router": "heuristic",
+    "skip": null,
+    "slm_route_ratio": 0.75
+  }
+]

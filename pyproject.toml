@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vic3-agent"
+version = "0.1.0"
+description = "Offline-first deterministic benchmark and runtime for a Victoria 3 AI agent"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.6", "networkx>=3.0"]
+keywords = ["ai-agent", "graphrag", "temporal-memory", "mcp", "dag", "llm-routing", "benchmark"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+# Gated real-backend extra. NOTE: torch/transformers (for AdapterMLP) are intentionally NOT listed —
+# real AdapterMLP requires a manually-provisioned, CUDA-compatible torch/transformers env matching the
+# local GPU; the default install must never pull a CUDA torch wheel.
+real = ["openai>=1.0"]
+
+[tool.setuptools.packages.find]
+include = ["vic3_agent*"]

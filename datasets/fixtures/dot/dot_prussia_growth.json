@@ -1,0 +1,62 @@
+{
+  "decompose": [
+    {
+      "subtask_id": 1,
+      "title": "analyze",
+      "type": "analysis",
+      "description": "deficit + tools",
+      "required_context": [
+        "game_state"
+      ],
+      "allowed_tools": [],
+      "expected_output": "short",
+      "depends_on": [],
+      "tool_calls": []
+    },
+    {
+      "subtask_id": 2,
+      "title": "propose",
+      "type": "action",
+      "description": "decide",
+      "required_context": [],
+      "allowed_tools": [],
+      "expected_output": "plan",
+      "depends_on": [
+        1
+      ],
+      "tool_calls": []
+    }
+  ],
+  "dependency": "subtask 1 -> subtask 2",
+  "solve:1": "deficit and tools shortage",
+  "solve:2": "reduce construction; build tools workshop",
+  "synthesize": {
+    "actions": [
+      {
+        "action_id": "reduce_construction",
+        "args": {
+          "amount": 2
+        },
+        "priority": 1,
+        "reason": "deficit",
+        "expected_effects": [
+          "weekly_balance_up"
+        ],
+        "risk": ""
+      },
+      {
+        "action_id": "build_tools_workshop",
+        "args": {},
+        "priority": 2,
+        "reason": "tools shortage",
+        "expected_effects": [
+          "tools_shortage_down"
+        ],
+        "risk": ""
+      }
+    ],
+    "rationale": "fired deficit + tools",
+    "risk_assessment": "ok"
+  },
+  "tool_results": {}
+}

@@ -1,0 +1,23 @@
+# Python / venv
+.venv/
+venv-wsl/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Benchmark outputs: ignore transient runs, keep the canonical final deliverable
+/results/*
+!/results/final/
+
+# Gitignored real (gated) backend configs — only the *.example.json templates are tracked
+configs/mcp_graphrag.json
+configs/mcp_graphiti.json
+configs/sp5_models.json
+githubkey.txt
+
+# Vendored / reference third-party trees (not v3agent's own source).
+# refersrc/ is a 232 MB reference clone WITH its own nested .git (the DoT source SP4 was
+# adapted from); graphiti/ is a vendored third-party copy. Neither is imported at runtime.
+refersrc/
+graphiti/

@@ -1,0 +1,2 @@
+{"id": "rag_tax_001", "type": "retrieval", "query": "大清前期怎么改税不容易炸财政？", "expected_concepts": ["Taxation Laws", "Per-Capita Taxation", "Proportional Taxation", "Bureaucracy"], "metrics": ["recall_at_5", "mrr", "concept_hit_rate"]}
+{"id": "rag_industry_fail_001", "type": "retrieval", "query": "大清怎么快速工业化？", "expected_concepts": ["Construction Sector", "Coal", "Tools", "Steel"], "metrics": ["concept_hit_rate"], "metadata": {"intentional_failure": true, "intentional_failure_reason": "fixture omits the Steel concept -> concept_hit_rate<1"}}

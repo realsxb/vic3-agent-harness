@@ -1,0 +1,10 @@
+{
+  "_fixture_note": "recorded from vic3-graphrag rag.explain, sanitized for normalizer tests",
+  "summary_terms": [{"concept_id": "player_concept#laissez_faire", "canonical_name": "Laissez-Faire", "short_definition": "economic-system law abbreviated LF"}],
+  "official_context": [{"block_id": "character_ideology#list", "title": "list of character ideologies", "snippet": "..."}],
+  "player_context": [{"chunk_id": "player_chunk#wooden_iron-0001", "source_id": "player_source#wooden_iron", "player_corpus_variant": "current", "snippet": "..."}],
+  "evidence_quotes": [],
+  "source_ids": ["player_source#wooden_iron"],
+  "wiki_block_ids": [],
+  "warnings": []
+}

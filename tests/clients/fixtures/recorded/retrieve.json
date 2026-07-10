@@ -1,0 +1,8 @@
+{
+  "_fixture_note": "recorded from vic3-graphrag rag.retrieve, sanitized; concept name is `title`, NOT canonical_name",
+  "grounding_bundle": [
+    {"result_type": "concept", "id": "player_concept#economic_vampire", "title": "economic vampire", "score": 0.9, "rank": 1, "match_reasons": [], "refs": {"concept_id": "player_concept#economic_vampire"}},
+    {"result_type": "player_chunk", "id": "player_chunk#x", "title": null, "score": 0.5, "rank": 2, "match_reasons": [], "refs": {}}
+  ],
+  "concept_results": [], "player_results": [], "wiki_results": [], "warnings": []
+}

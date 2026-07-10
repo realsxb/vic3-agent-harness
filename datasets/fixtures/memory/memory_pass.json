@@ -1,0 +1,1 @@
+{"facts": [{"uuid": "f2", "fact": "政府财政从 +5k 变成 -20k", "group_id": "case_memory_001"}, {"uuid": "f3", "fact": "玩家提高税率，导致 radicals 上升", "group_id": "case_memory_001"}], "causal_chain_summary": "high construction spending caused deficit; tax increase caused radicals"}

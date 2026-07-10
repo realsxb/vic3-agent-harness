@@ -1,0 +1,3 @@
+{"id": "dot_chain_001", "type": "planning", "goal": "dot chain demo", "state_file": "states/qing_1836_deficit.json", "expected_actions": ["reduce_construction"], "forbidden_actions": [], "expected_reasons": ["deficit"]}
+{"id": "dot_parallel_001", "type": "planning", "goal": "dot parallel demo", "state_file": "states/qing_1836_deficit.json", "expected_actions": ["reduce_construction", "build_tools_workshop"], "forbidden_actions": [], "expected_reasons": ["deficit", "tools shortage"]}
+{"id": "dot_repair_001", "type": "planning", "goal": "dot repair demo", "state_file": "states/qing_1836_deficit.json", "expected_actions": ["reduce_construction"], "forbidden_actions": [], "expected_reasons": ["deficit"]}

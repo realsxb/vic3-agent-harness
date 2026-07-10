@@ -1,0 +1,10 @@
+{
+  "为什么现在激进派突然变多了？": "memory_pass.json",
+  "为什么经济崩溃了？": "memory_fail.json",
+  "稳定财政，同时不要继续增加激进派": "memory_empty.json",
+  "在不加税的情况下稳住普鲁士财政": "memory_empty.json",
+  "解决普鲁士的煤炭短缺": "memory_empty.json",
+  "dot chain demo": "memory_empty.json",
+  "dot parallel demo": "memory_empty.json",
+  "dot repair demo": "memory_empty.json"
+}

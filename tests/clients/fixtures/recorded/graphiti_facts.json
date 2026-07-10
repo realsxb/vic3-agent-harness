@@ -1,0 +1,1 @@
+{"_fixture_note": "recorded from Graphiti search_memory_facts (unwrapped result), sanitized", "message": "ok", "facts": [{"uuid": "e1", "name": "CAUSED", "fact": "tax increase caused radicals", "source_node_uuid": "n1", "target_node_uuid": "n2", "group_id": "case_memory_001", "valid_at": "1837-01-01T00:00:00Z"}]}

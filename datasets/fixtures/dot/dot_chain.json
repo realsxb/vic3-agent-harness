@@ -1,0 +1,13 @@
+{
+  "decompose": [
+    {"subtask_id": 1, "title": "analyze deficit", "type": "analysis", "description": "look at the budget", "required_context": ["game_state"], "allowed_tools": [], "expected_output": "short", "depends_on": [], "tool_calls": []},
+    {"subtask_id": 2, "title": "check shortages", "type": "retrieval", "description": "search memory", "required_context": ["temporal_memory"], "allowed_tools": ["memory.search"], "expected_output": "short", "depends_on": [1], "tool_calls": [{"tool": "memory.search", "args": {"query": "shortages", "group_ids": ["__dot__"]}}]},
+    {"subtask_id": 3, "title": "propose actions", "type": "action", "description": "decide", "required_context": [], "allowed_tools": [], "expected_output": "plan", "depends_on": [2], "tool_calls": []}
+  ],
+  "dependency": "subtask 1 -> subtask 2\nsubtask 2 -> subtask 3",
+  "solve:1": "deficit is high",
+  "solve:2": "no extra shortages found",
+  "solve:3": "reduce construction to fix the deficit",
+  "synthesize": {"actions": [{"action_id": "reduce_construction", "args": {"amount": 2}, "priority": 1, "reason": "deficit", "expected_effects": ["weekly_balance_up"], "risk": ""}], "rationale": "fired deficit rule", "risk_assessment": "ok"},
+  "tool_results": {"memory.search": {"facts": [], "causal_chain_summary": ""}}
+}

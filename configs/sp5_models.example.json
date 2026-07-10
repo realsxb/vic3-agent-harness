@@ -1,0 +1,18 @@
+{
+  "_comment": "TEMPLATE ONLY. Copy to configs/sp5_models.json (gitignored) OR set env vars. Real model backends are gated behind --model real and these env names (verbatim from adapterQWEN3).",
+  "qwen": {
+    "QWEN_BACKEND": "openai",
+    "QWEN_OPENAI_BASE_URL": "http://127.0.0.1:8000/v1",
+    "QWEN_OPENAI_MODEL": "qwen-local",
+    "QWEN_OPENAI_API_KEY": "EMPTY"
+  },
+  "deepseek": {
+    "DEEPSEEK_MODEL": "deepseek-ai/DeepSeek-V4-Flash",
+    "SILICONFLOW_BASE_URL": "https://api.siliconflow.cn/v1",
+    "DEEPSEEK_API_KEY": "<set-your-key>"
+  },
+  "adapter": {
+    "VIC3_ADAPTERQWEN3_PATH": "/abs/path/to/adapterQWEN3",
+    "VIC3_ADAPTER_CHECKPOINT": "/abs/path/to/adapterQWEN3/models/adapter_all.pt"
+  }
+}

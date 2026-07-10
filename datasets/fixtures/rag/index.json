@@ -1,0 +1,12 @@
+{
+  "大清前期怎么改税不容易炸财政？": "rag_tax_pass.json",
+  "大清怎么快速工业化？": "rag_industry_fail.json",
+  "我现在想种田，别打仗，应该优先点什么？": "rag_slang_eco.json",
+  "我想速推一波，怎么暴兵？": "rag_slang_war.json",
+  "稳定财政，同时不要继续增加激进派 | country=Qing date=1836-01-01 deficit=-20000 shortages=coal,tools": "rag_plan_qing.json",
+  "在不加税的情况下稳住普鲁士财政 | country=Prussia date=1840-01-01 deficit=-5000 shortages=tools": "rag_plan_prussia.json",
+  "解决普鲁士的煤炭短缺 | country=Prussia date=1840-01-01 deficit=-5000 shortages=tools": "rag_plan_prussia_coal.json",
+  "dot chain demo | country=Qing date=1836-01-01 deficit=-20000 shortages=coal,tools": "rag_plan_qing.json",
+  "dot parallel demo | country=Qing date=1836-01-01 deficit=-20000 shortages=coal,tools": "rag_plan_qing.json",
+  "dot repair demo | country=Qing date=1836-01-01 deficit=-20000 shortages=coal,tools": "rag_plan_qing.json"
+}

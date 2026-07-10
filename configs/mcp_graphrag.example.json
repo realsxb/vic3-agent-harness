@@ -1,0 +1,8 @@
+{
+  "_comment": "TEMPLATE ONLY — never launched. Copy to configs/mcp_graphrag.json (gitignored) and set real paths, OR set env vars VIC3_GRAPHRAG_PYTHON / VIC3_GRAPHRAG_SCRIPT [/ VIC3_GRAPHRAG_ARGS / VIC3_GRAPHRAG_CWD]. The placeholder paths below intentionally fail path validation.",
+  "python": "/abs/path/to/venv/bin/python",
+  "script": "/abs/path/to/GraphRAG/rag_runtime/scripts/rag_mcp_server.py",
+  "args": ["--force-jsonl"],
+  "cwd": null,
+  "env": {}
+}

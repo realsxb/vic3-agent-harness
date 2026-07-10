@@ -1,0 +1,35 @@
+{
+  "_comment": "TEMPLATE ONLY. SiliconFlow LLM+embedder + FalkorDB launch spec for a local Graphiti live test. Copy to configs/mcp_graphiti.json (gitignored) and fill in real paths/keys, OR set matching VIC3_GRAPHITI_* env vars. See docs/GRAPHITI_LIVE_TEST.md. NEVER commit a real API key. Placeholder paths/key below intentionally fail validation.",
+  "_notes": {
+    "python": "A Python executable that has the Graphiti MCP server dependencies installed, for example graphiti/mcp_server/.venv/Scripts/python.exe on Windows or graphiti/mcp_server/.venv/bin/python on Linux. This is not the v3agent .venv; v3agent only spawns this server as a subprocess over stdio.",
+    "transport": "Must be stdio because vic3_agent.clients.GraphitiMcpClient speaks MCP over stdio JSON-RPC.",
+    "config_yaml": "Point --config at a YAML derived from graphiti/mcp_server/config/config-docker-falkordb.yaml with: llm.provider=openai, providers.openai.api_url=https://api.siliconflow.cn/v1, embedder.provider=openai, embedder.model=BAAI/bge-m3, embedder.dimensions=1024, database.provider=falkordb.",
+    "timeout": "Real Graphiti startup can exceed the default 30s stdio initialize timeout while creating clients and building indices. Use 180s for local live tests.",
+    "structured_output": "SiliconFlow chat models such as deepseek-ai/DeepSeek-V3 accepted response_format json_schema and json_object in the provider probe. No v3agent contract change is needed.",
+    "group_id": "Use a unique GRAPHITI_GROUP_ID such as vic3_live_<timestamp>. Never pass --destroy-graph."
+  },
+  "python": "/abs/path/to/graphiti/mcp_server/.venv/bin/python",
+  "script": "/abs/path/to/graphiti/mcp_server/main.py",
+  "args": [
+    "--transport",
+    "stdio",
+    "--config",
+    "/abs/path/to/graphiti_siliconflow_falkordb.yaml"
+  ],
+  "cwd": "/abs/path/to/graphiti/mcp_server",
+  "env": {
+    "OPENAI_API_KEY": "REPLACE_WITH_SILICONFLOW_API_KEY",
+    "OPENAI_API_URL": "https://api.siliconflow.cn/v1",
+    "MODEL_NAME": "deepseek-ai/DeepSeek-V3",
+    "EMBEDDER_MODEL": "BAAI/bge-m3",
+    "FALKORDB_URI": "redis://localhost:6379",
+    "FALKORDB_PASSWORD": "",
+    "FALKORDB_DATABASE": "vic3_graphiti_live",
+    "GRAPHITI_GROUP_ID": "vic3_live_REPLACE_TIMESTAMP",
+    "SEMAPHORE_LIMIT": "5",
+    "GRAPHITI_TELEMETRY_ENABLED": "false"
+  },
+  "timeout": 180.0,
+  "drain_timeout": 90.0,
+  "drain_poll": 1.0
+}

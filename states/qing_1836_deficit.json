@@ -1,0 +1,15 @@
+{
+  "country": "Qing",
+  "date": "1836-01-01",
+  "budget": {"weekly_balance": -20000, "gold_reserves": 1000000, "credit_limit": 5000000, "tax_level": "high"},
+  "politics": {"radicals": 1200000, "loyalists": 300000},
+  "construction": {"sectors": 20, "weekly_cost": 30000},
+  "market": {"shortages": ["tools", "coal"], "mapi": 0.75},
+  "laws": {"taxation": "Per-Capita Taxation", "economy": "Agrarianism"},
+  "available_actions": [
+    {"action_id": "reduce_construction", "args_schema": {"amount": {"type": "integer", "minimum": 1}}, "predicted_effects": ["weekly_balance_up"], "risk_tags": ["growth_slowdown"]},
+    {"action_id": "build_tools_workshop", "args_schema": {}, "predicted_effects": ["tools_shortage_down"], "risk_tags": []},
+    {"action_id": "build_coal_mine", "args_schema": {}, "predicted_effects": ["coal_shortage_down"], "risk_tags": []},
+    {"action_id": "raise_tax", "args_schema": {"level": {"type": "string"}}, "predicted_effects": ["weekly_balance_up"], "risk_tags": ["radicals_up"]}
+  ]
+}

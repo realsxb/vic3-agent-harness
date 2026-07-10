@@ -1,0 +1,1 @@
+{"case_count": 3, "ended_at": "2026-01-01T00:00:00.000000Z", "error_count": 0, "fail_count": 0, "metrics": {"action_legality_rate": 1.0, "coverage": 1.0, "dag_validity": 1.0, "forbidden_action_violation": 0.0}, "pass_count": 3, "run_id": "always_llm", "started_at": "2026-01-01T00:00:00.000000Z"}

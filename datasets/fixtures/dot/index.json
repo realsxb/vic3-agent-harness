@@ -1,0 +1,8 @@
+{
+  "dot chain demo": "dot_chain.json",
+  "dot parallel demo": "dot_parallel.json",
+  "dot repair demo": "dot_repair.json",
+  "稳定财政，同时不要继续增加激进派": "dot_qing_budget.json",
+  "在不加税的情况下稳住普鲁士财政": "dot_prussia_growth.json",
+  "解决普鲁士的煤炭短缺": "dot_prussia_coal.json"
+}
