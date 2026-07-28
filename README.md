@@ -1,5 +1,7 @@
 # Vic3 Agent Harness
 
+[English](README.md) | [中文](README.zh-CN.md)
+
 > An offline-first, byte-reproducible benchmark and main-loop validation harness for an AI agent that plays Victoria 3.
 
 Building an AI agent that plays a grand-strategy game like Victoria 3 means wiring together many moving parts — state reading, a knowledge base, temporal memory, goal decomposition, SLM/LLM routing, and legal action emission — and it is easy for that loop to be untestable, non-deterministic, and expensive to iterate on. Vic3-Agent-Bench solves this by proving the *entire agent loop* end-to-end against a **static, offline snapshot** of game state, with deterministic, byte-identical reproducibility and no game, GPU, network, or API keys required by default. It demonstrates that the loop can read a Vic3 state snapshot, query a GraphRAG knowledge base, query/write Graphiti temporal memory, decompose a goal into a Division-of-Thoughts (DoT) DAG, schedule SLM/LLM subtasks over that DAG, emit a legal action plan, save trace/score/summary artifacts, and compare routers on accuracy/cost/latency. Real game I/O is intentionally deferred to a future phase.
